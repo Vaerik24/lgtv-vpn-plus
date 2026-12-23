@@ -1,5 +1,10 @@
 # Changes
 
+## 0.0.3
+
+- Credit to the original project in Settings
+- Full licence texts of the bundled components in `app/licenses`
+
 ## 0.0.2
 
 - Fixed: OpenVPN did not start on TVs without OpenSSL 1.0 ("error while loading shared libraries"). It is now a single static program.

@@ -15,7 +15,7 @@ réseau ou votre NAS.
 - Français et anglais
 - Explique la cause quand une connexion échoue
 
-**État :** version 0.0.2, logiciel jeune. La connexion est testée avec un vrai
+**État :** version 0.0.3, logiciel jeune. La connexion est testée avec un vrai
 serveur OpenVPN sur un réseau simulé ; les retours sur de vraies TV sont les bienvenus.
 
 ## Prérequis

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 (function () {
   'use strict';
-  var VERSION = '0.0.2';
+  var VERSION = '0.0.3';
   var POLL_IDLE = 2500, POLL_BUSY = 300;      // each status read already takes about 1 s
   var SLOW = 15000;                           // connecting for longer: say so
   var KEY = { LEFT: 37, UP: 38, RIGHT: 39, DOWN: 40, ESC: 27, BACK: 461 };

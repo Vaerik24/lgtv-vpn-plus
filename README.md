@@ -15,7 +15,7 @@ or NAS.
 - English and French
 - Explains what went wrong when a connection fails
 
-**Status:** version 0.0.2, young software. The connection logic is tested
+**Status:** version 0.0.3, young software. The connection logic is tested
 against a real OpenVPN server on a simulated network; reports from real TVs are
 welcome.
 
