@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 var backend = (function () {
   'use strict';
-  var SCRIPT = '/media/developer/apps/usr/palm/applications/com.lgtvvpn.mod/bin/vpnctl.sh';
+  var SCRIPT = '/media/developer/apps/usr/palm/applications/io.github.vaerik24.vpnplus/bin/vpnctl.sh';
   var TIMEOUT = 20000;
 
   // Profile names come from file names: quote them so the shell takes them as is

@@ -2,6 +2,7 @@ node_modules/
 /build/
 *.ipk
 *.zip
+*.manifest.json
 
 # Copied into the package by "npm run build"
 /app/LICENSE

@@ -13,9 +13,8 @@
 
 PATH=$PATH:/usr/sbin:/sbin:/usr/bin:/bin
 
-APP_ID=com.lgtvvpn.mod
 APPS=/media/developer/apps/usr/palm/applications
-APP=${VPN_APP:-$APPS/$APP_ID}
+APP=${VPN_APP:-$APPS/io.github.vaerik24.vpnplus}
 BIN=${VPN_BIN:-$APP/res/openvpn}
 
 STORE=${VPN_STORE:-/var/lib/webosbrew/vpn}   # survives reinstalling the app
@@ -107,7 +106,7 @@ print_status() {
     echo "tx=$(cat /sys/class/net/tun0/statistics/tx_bytes 2>/dev/null)"
   fi
   echo "profile=$(current_profile)"
-  if grep -q "$APP_ID" "$HOOK" 2>/dev/null; then echo autostart=on; else echo autostart=off; fi
+  if [ "$(readlink "$HOOK")" = "$APP/bin/autostart.sh" ]; then echo autostart=on; else echo autostart=off; fi
   echo "notify=$(get notify on)"
   echo "theme=$(get theme auto)"
   echo "lang=$(get lang auto)"
@@ -186,16 +185,13 @@ select_profile() {
 
 # ---------------------------------------------------------------- TV startup
 
+# A link rather than a copy, so that nothing runs once the app is uninstalled
 autostart() {
-  if [ "$1" != on ]; then rm -f "$HOOK"; return; fi
+  rm -f "$HOOK"
+  [ "$1" = on ] || return 0
   mkdir -p "${HOOK%/*}"
-  cat > "$HOOK" <<HOOK_END
-#!/bin/sh
-# Created by VPN+ ($APP_ID). Turn the option off in the app to remove it.
-# In the background, so that it never holds up the TV.
-[ -f "$APP/bin/vpnctl.sh" ] && sh "$APP/bin/vpnctl.sh" boot </dev/null >/dev/null 2>&1 &
-HOOK_END
-  chmod 755 "$HOOK"
+  chmod 755 "$APP/bin/autostart.sh"
+  ln -s "$APP/bin/autostart.sh" "$HOOK"
 }
 
 # text KEY: notification wording in the language of the interface

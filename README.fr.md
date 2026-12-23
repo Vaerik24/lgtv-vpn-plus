@@ -15,7 +15,7 @@ réseau ou votre NAS.
 - Français et anglais
 - Explique la cause quand une connexion échoue
 
-**État :** version 0.0.3, logiciel jeune. La connexion est testée avec un vrai
+**État :** version 0.0.4, logiciel jeune. La connexion est testée avec un vrai
 serveur OpenVPN sur un réseau simulé ; les retours sur de vraies TV sont les bienvenus.
 
 ## Prérequis
@@ -25,7 +25,7 @@ serveur OpenVPN sur un réseau simulé ; les retours sur de vraies TV sont les b
 
 ## Installation
 
-1. Téléchargez le fichier `.ipk` depuis les versions publiées, ou créez-le (voir plus bas).
+1. Téléchargez le fichier `.ipk` depuis les [versions publiées](https://github.com/Vaerik24/lgtv-vpn-plus/releases), ou créez-le (voir plus bas).
 2. Installez-le avec [webOS Dev Manager](https://github.com/webosbrew/dev-manager-desktop).
 3. Ouvrez VPN+ une fois : il crée son dossier.
 4. Copiez vos fichiers dans `/var/lib/webosbrew/vpn/profiles` sur la TV, en root.
@@ -64,8 +64,11 @@ cat /tmp/lgtv-vpn.log       # journal d'OpenVPN
 cat /tmp/lgtv-vpn.log.out   # pourquoi OpenVPN n'a pas pu démarrer
 ```
 
-Avant de désinstaller VPN+, désactivez la connexion au démarrage. Le
-fonctionnement interne et la compilation sont décrits dans le
+Avant de désinstaller VPN+, désactivez la connexion au démarrage et
+déconnectez-vous. Vos profils et réglages restent dans `/var/lib/webosbrew/vpn` ;
+supprimez ce dossier si vous n'en avez plus besoin.
+
+Le fonctionnement interne et la compilation sont décrits dans le
 [README anglais](README.md#how-it-works).
 
 ## Licence

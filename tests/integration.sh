@@ -44,7 +44,7 @@ trap cleanup EXIT
 
 # ---- tools of the TV: BusyBox, plus a fake luna-send that records notifications
 mkdir -p "$W/bin" "$W/pki"
-for tool in nc pidof grep sed cut tail head tr id date ls cat cp cmp chmod mkdir rm sleep; do
+for tool in nc pidof grep sed cut tail head tr id date ls cat cp cmp chmod mkdir rm sleep ln readlink; do
   ln -s "$(command -v busybox)" "$W/bin/$tool"
 done
 printf '#!/bin/sh\necho "$*" >> %s/toasts\necho "{ \\"returnValue\\": true }"\n' "$W" > "$W/bin/luna-send"
@@ -132,6 +132,7 @@ ctl disconnect >/dev/null; ctl select Home.ovpn >/dev/null
 echo "TV startup"
 out=$(ctl autostart on)
 check "turns on" has "$out" "autostart=on"
+check "as a link into the app" test "$(readlink "$VPN_INITD/vpn-autostart")" = "$VPN_APP/bin/autostart.sh"
 ctl locale fr >/dev/null
 begin=$(date +%s%N)
 tv sh "$VPN_INITD/vpn-autostart"

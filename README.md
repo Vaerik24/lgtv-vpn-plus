@@ -15,7 +15,7 @@ or NAS.
 - English and French
 - Explains what went wrong when a connection fails
 
-**Status:** version 0.0.3, young software. The connection logic is tested
+**Status:** version 0.0.4, young software. The connection logic is tested
 against a real OpenVPN server on a simulated network; reports from real TVs are
 welcome.
 
@@ -26,7 +26,7 @@ welcome.
 
 ## Install
 
-1. Download the `.ipk` file from the releases, or build it (see below).
+1. Download the `.ipk` file from the [releases](https://github.com/Vaerik24/lgtv-vpn-plus/releases), or build it (see below).
 2. Install it with [webOS Dev Manager](https://github.com/webosbrew/dev-manager-desktop).
 3. Open VPN+ once: it creates its folder.
 4. Copy your files to `/var/lib/webosbrew/vpn/profiles` on the TV, as root.
@@ -69,9 +69,9 @@ gateway shown by VPN+ as the server address, for example `smb://10.8.0.1/Movies`
 | `scripts/build-openvpn.sh` | Builds the bundled OpenVPN from source |
 | `tests/integration.sh` | Tests against a real OpenVPN server |
 
-**Automatic connection.** The option creates `/var/lib/webosbrew/init.d/vpn-autostart`,
-which Homebrew Channel runs at startup. It waits for the network, connects, then
-notifies. Turn the option off before uninstalling to remove that file. With
+**Automatic connection.** The option links `/var/lib/webosbrew/init.d/vpn-autostart`
+to `app/bin/autostart.sh`, which Homebrew Channel runs at startup. It waits for the network, connects, then
+notifies. Turn the option off before uninstalling to remove that link. With
 Quick Start+, the TV resumes instead of starting, so the script does not run again.
 
 **Routing loop.** A server with a public address may announce its own network as
@@ -81,12 +81,18 @@ data. VPN+ pins the route to the server to prevent that.
 **OpenVPN.** The bundled program is a single static file. Earlier builds used
 OpenSSL 1.0 from the TV, which some webOS versions do not provide.
 
+## Uninstall
+
+Turn off automatic connection, disconnect, then remove the app. Your profiles
+and settings stay in `/var/lib/webosbrew/vpn`; delete that folder if you no
+longer need them.
+
 ## Troubleshooting
 
 ```
 cat /tmp/lgtv-vpn.log       # OpenVPN's log
 cat /tmp/lgtv-vpn.log.out   # why OpenVPN could not start
-sh /media/developer/apps/usr/palm/applications/com.lgtvvpn.mod/bin/vpnctl.sh status
+sh /media/developer/apps/usr/palm/applications/io.github.vaerik24.vpnplus/bin/vpnctl.sh status
 ```
 
 ## Build and test
@@ -95,6 +101,7 @@ sh /media/developer/apps/usr/palm/applications/com.lgtvvpn.mod/bin/vpnctl.sh sta
 npm install
 npm run build     # creates the .ipk
 scripts/build-openvpn.sh   # optional: rebuilds app/res/openvpn, needs pip install ziglang
+npm run manifest  # after build: creates the manifest for Homebrew Channel
 npm test          # Linux and root; needs openvpn, busybox, iproute2, openssl
 ```
 

@@ -1,7 +1,7 @@
 {
-  "id": "com.lgtvvpn.mod",
-  "version": "0.0.3",
-  "vendor": "VPN+ contributors",
+  "id": "io.github.vaerik24.vpnplus",
+  "version": "0.0.4",
+  "vendor": "Vaerik24",
   "type": "web",
   "main": "index.html",
   "title": "VPN+",

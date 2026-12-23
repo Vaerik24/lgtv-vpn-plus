@@ -1,5 +1,10 @@
 # Changes
 
+## 0.0.4
+
+- New app ID: `io.github.vaerik24.vpnplus`. Uninstall earlier versions first; profiles and settings are kept
+- Automatic connection uses a link to a script of the app instead of a copy
+
 ## 0.0.3
 
 - Credit to the original project in Settings
