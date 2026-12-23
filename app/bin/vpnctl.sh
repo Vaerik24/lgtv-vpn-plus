@@ -23,6 +23,7 @@ HOOK=${VPN_INITD:-/var/lib/webosbrew/init.d}/vpn-autostart
 
 LOG=${VPN_LOG:-/tmp/lgtv-vpn.log}            # OpenVPN's own log
 LAUNCH_LOG=$LOG.out                          # why OpenVPN could not start
+LINK=$LOG.link                              # "on" while the tunnel is up
 WANTED=$LOG.wanted                           # exists while the user wants the VPN up
 MGMT_PORT=7505
 
@@ -47,6 +48,31 @@ current_profile() {
 # the pause leaves OpenVPN time to answer before we hang up.
 management() {
   { echo "$1"; sleep 1; echo exit; } | nc 127.0.0.1 $MGMT_PORT 2>/dev/null | tr -d '\r'
+}
+
+# ---------------------------------------------------------------- app icon
+
+# Show the green icon in the TV's app list while connected. The two states use
+# different files, so that the TV cannot keep showing a cached picture.
+update_icon() {
+  tries=0
+  while [ $tries -lt 15 ]; do
+    link=$(cat "$LINK" 2>/dev/null)       # read every time: it may have changed
+    if [ "$link" = on ]; then suffix=-on; else suffix=; fi
+    if luna-send -n 1 -f luna://com.webos.applicationManager/updateLaunchPoint \
+      "{\"launchPointId\":\"${APP##*/}_default\",\"icon\":\"$APP/icon$suffix.png\",\"largeIcon\":\"$APP/largeIcon$suffix.png\"}" 2>/dev/null |
+      grep -q '"returnValue": *true'; then return 0; fi
+    tries=$((tries + 1))                  # early in startup, the TV may not be ready
+    sleep 1
+  done
+}
+
+# set_link on|off: OpenVPN calls this through --up and --down, and waits for it
+set_link() {
+  echo "$1" > "$LINK"
+  [ "$(get icon unknown)" = "$1" ] && return
+  put icon "$1"        # first, so that repeated calls do not pile up
+  update_icon </dev/null >/dev/null 2>&1 &
 }
 
 # ---------------------------------------------------------------- status
@@ -90,6 +116,9 @@ print_status() {
     error=$(error_code)
     [ -n "$error" ] || error=stopped
   fi
+
+  # Catch up if OpenVPN could not tell, for example after a power cut
+  if [ "$state" = CONNECTED ]; then set_link on; else set_link off; fi
 
   echo "root=$(id -u)"
   echo "state=$state"
@@ -161,6 +190,11 @@ connect() {
     *) set -- "$@" --route remote_host 255.255.255.255 net_gateway ;;
   esac
 
+  # OpenVPN gives its scripts an empty environment
+  set -- "$@" --script-security 2 --up-restart \
+    --setenv PATH "$PATH" --setenv VPN_APP "$APP" --setenv VPN_STORE "$STORE" --setenv VPN_LOG "$LOG" \
+    --up "/bin/sh $APP/bin/vpnctl.sh link on" --down "/bin/sh $APP/bin/vpnctl.sh link off"
+
   "$BIN" "$@" --management 127.0.0.1 $MGMT_PORT --daemon </dev/null >> "$LAUNCH_LOG" 2>&1
 }
 
@@ -226,6 +260,7 @@ notify() {
 }
 
 boot() {
+  rm -f "$STORE/icon"    # the TV may have been cut off while connected
   tries=0
   while ! ip route | grep -q '^default' && [ $tries -lt 120 ]; do sleep 1; tries=$((tries + 1)); done
 
@@ -254,6 +289,7 @@ prepare() {
   mkdir -p "$PROFILES" || return 1
   # Profiles hold keys and passwords: root only
   chmod 700 "$STORE" "$PROFILES"
+  rm -f "$STORE/icon"    # set the icon again, in case the app was reinstalled
   for file in "$PROFILES"/*; do [ -f "$file" ] && chmod 600 "$file"; done
   return 0
 }
@@ -272,6 +308,7 @@ case "$1" in
   lang) case "$2" in auto|en|fr) put lang "$2" ;; esac ;;
   locale) case "$2" in en|fr) put locale "$2" ;; esac ;;   # language in use, for notifications
   boot) boot; exit ;;
+  link) set_link "$2"; exit 0 ;;                             # called by OpenVPN
   *)
     echo "usage: vpnctl.sh init|status|connect|disconnect|boot"
     echo "       vpnctl.sh select PROFILE | autostart on|off | notify on|off"

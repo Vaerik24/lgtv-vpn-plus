@@ -9,13 +9,14 @@ réseau ou votre NAS.
 ![Connecté, mode clair](docs/connected-light.png)
 
 - Connexion au démarrage de la TV, avec une notification qui indique le profil et la passerelle
+- Icône qui devient verte une fois connecté
 - Plusieurs profils, à choisir depuis la TV
 - Affiche la passerelle, l'adresse de la TV et les données échangées
 - Apparence claire, nuit ou automatique
 - Français et anglais
 - Explique la cause quand une connexion échoue
 
-**État :** version 0.0.4, logiciel jeune. La connexion est testée avec un vrai
+**État :** version 0.0.5, logiciel jeune. La connexion est testée avec un vrai
 serveur OpenVPN sur un réseau simulé ; les retours sur de vraies TV sont les bienvenus.
 
 ## Prérequis

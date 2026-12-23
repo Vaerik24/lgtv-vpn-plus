@@ -9,13 +9,14 @@ or NAS.
 ![Connected, night mode](docs/connected-night.png)
 
 - Connects when the TV starts, with a notification naming the profile and the gateway
+- App icon that turns green while connected
 - Several profiles, selected from the TV
 - Shows the gateway, the TV's address and the data exchanged
 - Light, night or automatic appearance
 - English and French
 - Explains what went wrong when a connection fails
 
-**Status:** version 0.0.4, young software. The connection logic is tested
+**Status:** version 0.0.5, young software. The connection logic is tested
 against a real OpenVPN server on a simulated network; reports from real TVs are
 welcome.
 
@@ -73,6 +74,11 @@ gateway shown by VPN+ as the server address, for example `smb://10.8.0.1/Movies`
 to `app/bin/autostart.sh`, which Homebrew Channel runs at startup. It waits for the network, connects, then
 notifies. Turn the option off before uninstalling to remove that link. With
 Quick Start+, the TV resumes instead of starting, so the script does not run again.
+
+**App icon.** OpenVPN calls `vpnctl.sh link on` and `link off` when the tunnel
+goes up and down, which changes the icon through webOS. These replace any `up`
+and `down` scripts of the profile. After a power cut, the icon is corrected at
+the next connection or when the app opens.
 
 **Routing loop.** A server with a public address may announce its own network as
 a VPN route. The tunnel would then swallow its own packets: connected, but no

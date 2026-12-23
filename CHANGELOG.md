@@ -1,5 +1,9 @@
 # Changes
 
+## 0.0.5
+
+- The app icon turns green in the TV's app list while the VPN is connected
+
 ## 0.0.4
 
 - New app ID: `io.github.vaerik24.vpnplus`. Uninstall earlier versions first; profiles and settings are kept

@@ -47,7 +47,7 @@ mkdir -p "$W/bin" "$W/pki"
 for tool in nc pidof grep sed cut tail head tr id date ls cat cp cmp chmod mkdir rm sleep ln readlink; do
   ln -s "$(command -v busybox)" "$W/bin/$tool"
 done
-printf '#!/bin/sh\necho "$*" >> %s/toasts\necho "{ \\"returnValue\\": true }"\n' "$W" > "$W/bin/luna-send"
+printf '#!/bin/sh\ncase "$*" in *createToast*) f=toasts ;; *) f=icons ;; esac\necho "$*" >> %s/$f\necho "{ \\"returnValue\\": true }"\n' "$W" > "$W/bin/luna-send"
 chmod +x "$W/bin/luna-send"
 cp "${OPENVPN:-$(command -v openvpn)}" "$W/openvpn"
 cp "$(command -v openvpn)" "$W/vpnserver"    # another name, as pidof sees every process
@@ -102,6 +102,7 @@ check "profiles are readable by root only" test "$(stat -c %a "$P/auth.txt")" = 
 echo "Connection"
 ctl connect >/dev/null
 check "connects" until_state CONNECTED
+sleep 1; check "turns the app icon green" grep -q icon-on.png <(tail -n 1 "$W/icons")
 check "reports the gateway" has "$out" "gateway=10.8.0.1"
 check "reaches the server, although it announces its own network" pings_server
 out=$(ctl select "Mum's house.ovpn")
@@ -110,6 +111,7 @@ check "moves the running VPN to it" until_state CONNECTED
 check "with the right file" grep -q "house.ovpn" <(tr '\0' ' ' < "/proc/$(tv pidof openvpn | cut -d' ' -f1)/cmdline")
 ctl disconnect >/dev/null
 check "disconnects" until_state DISCONNECTED
+sleep 1; check "restores the app icon" grep -q /icon.png <(tail -n 1 "$W/icons")
 
 echo "Errors"
 password bad; ctl connect >/dev/null
