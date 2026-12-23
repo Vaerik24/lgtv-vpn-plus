@@ -1,0 +1,76 @@
+@font-face{font-family:Familjen;font-weight:500;src:url(../fonts/familjen-grotesk-latin-500-normal.woff2)}
+@font-face{font-family:Familjen;font-weight:700;src:url(../fonts/familjen-grotesk-latin-700-normal.woff2)}
+
+/* Navy for things, orange for whatever is live: the cable once plugged in,
+   and the item the remote is on. */
+:root{
+  --navy:#16305a;
+  --orange:#f28a1e;
+  --field:#e6ecf5;
+  --ink:var(--navy);
+  --soft:#4d6284;
+  --line:#b9c6da;
+  --idle:#9fb0ca;      /* cable at rest */
+}
+[data-theme=night]{
+  --field:#0e1c34;
+  --ink:#dfe8f7;
+  --soft:#93a6c6;
+  --line:#2b4068;
+  --idle:#46608f;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{width:1920px;height:1080px;overflow:hidden;background:var(--field);color:var(--ink);
+  font:500 36px/1.35 Familjen,"LG Smart UI",sans-serif;transition:background-color .4s,color .4s}
+
+/* Cable */
+.link{position:absolute;left:120px;top:70px;width:1680px;height:360px;overflow:visible}
+.device{fill:var(--ink)}
+.cut{fill:var(--field)}
+.led{fill:var(--field)}
+.plug{fill:var(--idle);transition:fill .4s}
+.wire{fill:none;stroke:var(--idle);stroke-width:16;transition:stroke .4s}
+.half{transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.left{transform:translateX(-90px)}
+.right{transform:translateX(90px)}
+[data-link=busy] .left{animation:reach 1.2s ease-in-out infinite alternate}
+[data-link=busy] .right{transform:translateX(40px)}
+[data-link=on] .left{transform:translateX(42px)}
+[data-link=on] .right{transform:none}
+[data-link=on] .plug,[data-link=on] .led{fill:var(--orange)}
+[data-link=on] .wire{stroke:var(--orange)}
+@keyframes reach{from{transform:translateX(-60px)}to{transform:translateX(-15px)}}
+
+/* Two columns under the cable */
+.view{position:absolute;left:120px;right:120px;top:480px;display:flex;justify-content:space-between}
+.side{width:740px}
+h1{font-size:104px;line-height:1.05;font-weight:700;letter-spacing:-3px}
+.note{margin-top:16px;height:222px;color:var(--soft);max-width:680px;overflow:hidden;overflow-wrap:break-word;word-wrap:break-word}
+.rows{width:860px;padding-top:8px}
+.scroll{max-height:560px;overflow-y:auto}
+.scroll::-webkit-scrollbar{display:none}
+
+.item{font:inherit;color:inherit;background:none;border:0;outline:0;cursor:pointer;text-align:left}
+.button{min-width:400px;height:108px;padding:0 48px;border:4px solid var(--ink);border-radius:54px;font-size:42px;font-weight:700;text-align:center}
+.row{display:flex;align-items:center;justify-content:space-between;width:100%;height:108px;padding:0 32px;border-bottom:2px solid var(--line)}
+.row b{font-weight:700;max-width:560px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.choice b:before{content:"‹  "}
+.choice b:after{content:"  ›"}
+.item:focus{background:var(--orange);border-color:var(--orange);color:#0e1c34}
+.row:focus{border-radius:18px}
+.item.off{opacity:.5}
+
+.switch{position:relative;flex:none;width:100px;height:56px;border-radius:28px;border:4px solid currentColor}
+.switch:after{content:"";position:absolute;left:6px;top:6px;width:36px;height:36px;border-radius:50%;background:currentColor;transition:transform .2s}
+[aria-checked=true] .switch{background:currentColor}
+[aria-checked=true] .switch:after{transform:translateX(44px);background:var(--field)}
+.item:focus[aria-checked=true] .switch:after{background:var(--orange)}
+
+#facts{display:flex;flex-wrap:wrap;padding:30px 32px 0}
+#facts div{width:50%;margin-bottom:22px}
+dt{font-size:30px;color:var(--soft)}
+dd{font-size:42px;font-weight:700;line-height:1.2}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

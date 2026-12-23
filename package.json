@@ -1,0 +1,14 @@
+{
+  "name": "lgtv-vpn-plus",
+  "version": "0.0.1",
+  "private": true,
+  "description": "OpenVPN client with a remote-friendly interface for rooted LG webOS TVs",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "build": "cp LICENSE NOTICE.md app/ && ares-package --no-minify app -o .",
+    "test": "sudo tests/integration.sh"
+  },
+  "devDependencies": {
+    "@webos-tools/cli": "^3.2.6"
+  }
+}

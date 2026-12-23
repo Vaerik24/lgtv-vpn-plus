@@ -1,0 +1,13 @@
+{
+  "id": "com.lgtvvpn.mod",
+  "version": "0.0.1",
+  "vendor": "VPN+ contributors",
+  "type": "web",
+  "main": "index.html",
+  "title": "VPN+",
+  "resolution": "1920x1080",
+  "bgColor": "#12233f",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "disableBackHistoryAPI": true
+}

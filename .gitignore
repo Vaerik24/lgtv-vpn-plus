@@ -1,0 +1,16 @@
+node_modules/
+*.ipk
+*.zip
+
+# Copied into the package by "npm run build"
+/app/LICENSE
+/app/NOTICE.md
+
+# Never publish a VPN profile or its secrets
+*.ovpn
+*.auth
+auth.txt
+*.key
+*.pem
+*.crt
+*.p12
