@@ -1,0 +1,11 @@
+# Changes
+
+## 0.0.2
+
+- Fixed: OpenVPN did not start on TVs without OpenSSL 1.0 ("error while loading shared libraries"). It is now a single static program.
+- OpenVPN 2.5.4 replaced by 2.6.24, with OpenSSL 3.5.10
+- Added the script that builds it
+
+## 0.0.1
+
+- First version

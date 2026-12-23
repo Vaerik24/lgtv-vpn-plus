@@ -1,6 +1,6 @@
 {
   "name": "lgtv-vpn-plus",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "private": true,
   "description": "OpenVPN client with a remote-friendly interface for rooted LG webOS TVs",
   "license": "GPL-3.0-or-later",

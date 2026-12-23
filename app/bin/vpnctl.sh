@@ -17,7 +17,6 @@ APP_ID=com.lgtvvpn.mod
 APPS=/media/developer/apps/usr/palm/applications
 APP=${VPN_APP:-$APPS/$APP_ID}
 BIN=${VPN_BIN:-$APP/res/openvpn}
-ORIGINAL_BIN=${VPN_ORIGINAL_BIN:-$APPS/com.sk.app.lgtv-vpn/res/openvpn}
 
 STORE=${VPN_STORE:-/var/lib/webosbrew/vpn}   # survives reinstalling the app
 PROFILES=$STORE/profiles
@@ -97,7 +96,7 @@ print_status() {
   echo "state=$state"
   echo "error=$error"
   case "$error" in
-    bin) echo "message=$(head -n 1 "$LAUNCH_LOG")" ;;
+    bin) echo "message=$(tail -n 1 "$LAUNCH_LOG" | sed 's#^/[^ ]*/##')" ;;
     stopped) echo "message=$(tail -n 1 "$LOG" 2>/dev/null)" ;;
   esac
   if [ "$state" = CONNECTED ]; then
@@ -117,27 +116,12 @@ print_status() {
 
 # ---------------------------------------------------------------- connection
 
-# Check that an OpenVPN program really starts, and note the reason if not
-usable() {
-  if [ ! -f "$1" ]; then echo "$1: not found" >> "$LAUNCH_LOG"; return 1; fi
-  chmod 755 "$1" 2>> "$LAUNCH_LOG"
-  "$1" --version > "$LOG.try" 2>&1 </dev/null
-  grep -q '^OpenVPN 2' "$LOG.try" && return 0
-  tail -n 1 "$LOG.try" >> "$LAUNCH_LOG"
-  return 1
-}
-
-# Some TVs refuse to run the bundled program from the app folder. Then try a
-# copy outside of it, then the one from the original lgtv-vpn app.
-find_openvpn() {
-  usable "$BIN" && return 0
-  if [ -f "$BIN" ]; then
-    cmp -s "$BIN" "$STORE/openvpn" || cp "$BIN" "$STORE/openvpn" 2>> "$LAUNCH_LOG"
-    if usable "$STORE/openvpn"; then BIN=$STORE/openvpn; return 0; fi
-    rm -f "$STORE/openvpn"
-  fi
-  if usable "$ORIGINAL_BIN"; then BIN=$ORIGINAL_BIN; return 0; fi
-  return 1
+# Check that the OpenVPN program really starts here, and note the reason if not
+openvpn_works() {
+  chmod 755 "$BIN" 2> "$LAUNCH_LOG"
+  "$BIN" --version > "$LAUNCH_LOG" 2>&1 </dev/null
+  grep -q '^OpenVPN 2' "$LAUNCH_LOG" || return 1
+  rm -f "$LAUNCH_LOG"
 }
 
 # File holding the user name and password for a profile, or nothing if the
@@ -157,11 +141,14 @@ connect() {
   [ -n "$profile" ] || return 1
   : > "$WANTED"
   rm -f "$LOG" "$LAUNCH_LOG"
-  find_openvpn || return 1
+  openvpn_works || return 1
 
   # Given before --config, so a profile can override them: give up quickly on
-  # a silent server and try again, waiting up to a minute between attempts.
+  # a silent server and try again, waiting up to a minute between attempts;
+  # accept servers that still use AES-CBC.
   set -- --log "$LOG" --verb 3 --server-poll-timeout 8 --connect-retry 1 60 --tls-timeout 1 \
+    --data-ciphers AES-256-GCM:AES-128-GCM:CHACHA20-POLY1305:AES-256-CBC:AES-128-CBC \
+    --data-ciphers-fallback AES-256-CBC \
     --cd "$PROFILES" --config "$PROFILES/$profile"
 
   credentials=$(credentials_for "$profile")

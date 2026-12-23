@@ -15,7 +15,7 @@ or NAS.
 - English and French
 - Explains what went wrong when a connection fails
 
-**Status:** version 0.0.1, young software. The connection logic is tested
+**Status:** version 0.0.2, young software. The connection logic is tested
 against a real OpenVPN server on a simulated network; reports from real TVs are
 welcome.
 
@@ -66,6 +66,7 @@ gateway shown by VPN+ as the server address, for example `smb://10.8.0.1/Movies`
 | `app/js/backend.js` | Runs that script through Homebrew Channel |
 | `app/js/app.js` | Draws the interface, handles the remote |
 | `app/js/i18n.js` | All the texts; add a language here |
+| `scripts/build-openvpn.sh` | Builds the bundled OpenVPN from source |
 | `tests/integration.sh` | Tests against a real OpenVPN server |
 
 **Automatic connection.** The option creates `/var/lib/webosbrew/init.d/vpn-autostart`,
@@ -77,8 +78,8 @@ Quick Start+, the TV resumes instead of starting, so the script does not run aga
 a VPN route. The tunnel would then swallow its own packets: connected, but no
 data. VPN+ pins the route to the server to prevent that.
 
-**If the TV refuses to run the bundled OpenVPN**, VPN+ tries a copy in its
-storage folder, then the program of the original lgtv-vpn app if installed.
+**OpenVPN.** The bundled program is a single static file. Earlier builds used
+OpenSSL 1.0 from the TV, which some webOS versions do not provide.
 
 ## Troubleshooting
 
@@ -93,6 +94,7 @@ sh /media/developer/apps/usr/palm/applications/com.lgtvvpn.mod/bin/vpnctl.sh sta
 ```
 npm install
 npm run build     # creates the .ipk
+scripts/build-openvpn.sh   # optional: rebuilds app/res/openvpn, needs pip install ziglang
 npm test          # Linux and root; needs openvpn, busybox, iproute2, openssl
 ```
 

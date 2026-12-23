@@ -4,6 +4,7 @@
 # Needs root, Linux, and: openvpn openssl busybox iproute2 iputils-ping
 #
 #   sudo tests/integration.sh          run the tests
+#   sudo OPENVPN=/path/openvpn tests/integration.sh   test another client program
 #   sudo tests/integration.sh shell    open a shell on the simulated TV instead
 #
 # Network: [vpnplus-tv] 203.0.113.1 <-> 203.0.113.2 [vpnplus-server] 198.18.5.216
@@ -15,7 +16,7 @@
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 W=$(mktemp -d)
 export VPN_APP=$ROOT/app VPN_STORE=$W/store VPN_INITD=$W/init.d VPN_LOG=$W/vpn.log
-export VPN_BIN=$W/openvpn VPN_ORIGINAL_BIN=$W/none
+export VPN_BIN=$W/openvpn
 P=$VPN_STORE/profiles
 failures=0
 
@@ -48,7 +49,7 @@ for tool in nc pidof grep sed cut tail head tr id date ls cat cp cmp chmod mkdir
 done
 printf '#!/bin/sh\necho "$*" >> %s/toasts\necho "{ \\"returnValue\\": true }"\n' "$W" > "$W/bin/luna-send"
 chmod +x "$W/bin/luna-send"
-cp "$(command -v openvpn)" "$W/openvpn"
+cp "${OPENVPN:-$(command -v openvpn)}" "$W/openvpn"
 cp "$(command -v openvpn)" "$W/vpnserver"    # another name, as pidof sees every process
 
 # ---- network
@@ -74,6 +75,7 @@ ca ca.crt
 cert server.crt
 key server.key
 dh none
+${SERVER_EXTRA:-}
 verify-client-cert none
 username-as-common-name
 script-security 2
@@ -105,7 +107,7 @@ check "reaches the server, although it announces its own network" pings_server
 out=$(ctl select "Mum's house.ovpn")
 check "selects another profile" has "$out" "profile=Mum's house.ovpn"
 check "moves the running VPN to it" until_state CONNECTED
-check "with the right file" grep -q "house.ovpn" <(tr '\0' ' ' < "/proc/$(pidof "$W/openvpn" | cut -d' ' -f1)/cmdline")
+check "with the right file" grep -q "house.ovpn" <(tr '\0' ' ' < "/proc/$(tv pidof openvpn | cut -d' ' -f1)/cmdline")
 ctl disconnect >/dev/null
 check "disconnects" until_state DISCONNECTED
 
