@@ -111,6 +111,15 @@ npm run manifest  # after build: creates the manifest for Homebrew Channel
 npm test          # Linux and root; needs openvpn, busybox, iproute2, openssl
 ```
 
+## Made with AI
+
+Most of VPN+ was written by [Claude](https://claude.ai), Anthropic's AI
+assistant: the code, the design, the tests and this documentation. Vaerik24
+came up with the project, decided what it should do and tries it on a real TV.
+
+The code runs as root on your TV, so feel free to read it before installing.
+Reviews, bug reports and fixes are welcome.
+
 ## Licence
 
 GNU GPL v3, see [LICENSE](LICENSE). Based on

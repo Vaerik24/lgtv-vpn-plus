@@ -72,6 +72,15 @@ supprimez ce dossier si vous n'en avez plus besoin.
 Le fonctionnement interne et la compilation sont décrits dans le
 [README anglais](README.md#how-it-works).
 
+## Fait avec une IA
+
+VPN+ a été écrit en grande partie par [Claude](https://claude.ai), l'assistant IA
+d'Anthropic : le code, le design, les tests et cette documentation. Vaerik24 a eu
+l'idée du projet, a décidé de ce qu'il devait faire et l'essaie sur une vraie TV.
+
+Le code tourne en root sur votre TV : n'hésitez pas à le lire avant d'installer.
+Relectures, signalements de bugs et corrections sont les bienvenus.
+
 ## Licence
 
 GNU GPL v3, voir [LICENSE](LICENSE). Basé sur
