@@ -16,8 +16,9 @@ réseau ou votre NAS.
 - Français et anglais
 - Explique la cause quand une connexion échoue
 
-**État :** version 0.0.5, logiciel jeune. La connexion est testée avec un vrai
-serveur OpenVPN sur un réseau simulé ; les retours sur de vraies TV sont les bienvenus.
+**État :** version 0.0.5, logiciel jeune. Tout fonctionne sur une LG 55QNED8EA6B,
+la seule TV essayée pour l'instant. Les retours sur d'autres modèles sont les
+bienvenus, avec leur version de webOS.
 
 ## Prérequis
 
@@ -75,8 +76,7 @@ Le fonctionnement interne et la compilation sont décrits dans le
 ## Fait avec une IA
 
 VPN+ a été écrit en grande partie par [Claude](https://claude.ai), l'assistant IA
-d'Anthropic : le code, le design, les tests et cette documentation. Vaerik24 a eu
-l'idée du projet, a décidé de ce qu'il devait faire et l'essaie sur une vraie TV.
+d'Anthropic : le code, le design, les tests et cette documentation.
 
 Le code tourne en root sur votre TV : n'hésitez pas à le lire avant d'installer.
 Relectures, signalements de bugs et corrections sont les bienvenus.

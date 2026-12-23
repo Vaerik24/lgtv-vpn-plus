@@ -16,9 +16,9 @@ or NAS.
 - English and French
 - Explains what went wrong when a connection fails
 
-**Status:** version 0.0.5, young software. The connection logic is tested
-against a real OpenVPN server on a simulated network; reports from real TVs are
-welcome.
+**Status:** version 0.0.5, young software. Everything works on an LG
+55QNED8EA6B, the only TV it has been tried on so far. Reports from other models
+are welcome, with their webOS version.
 
 ## Requirements
 
@@ -114,8 +114,7 @@ npm test          # Linux and root; needs openvpn, busybox, iproute2, openssl
 ## Made with AI
 
 Most of VPN+ was written by [Claude](https://claude.ai), Anthropic's AI
-assistant: the code, the design, the tests and this documentation. Vaerik24
-came up with the project, decided what it should do and tries it on a real TV.
+assistant: the code, the design, the tests and this documentation.
 
 The code runs as root on your TV, so feel free to read it before installing.
 Reviews, bug reports and fixes are welcome.
